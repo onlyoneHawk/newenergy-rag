@@ -4,7 +4,7 @@
 
 架构（面试可讲）:
     离线 build_index.py : PDF 解析 → 表格/图片富化 → 结构感知切块 → 向量化 → 落盘 data/
-    在线 rag_demo.py    : 读 data/ → 检索 top-k → 拼上下文 → 生成（强制引用）
+    在线 rag_assistant.py    : 读 data/ → 检索 top-k → 拼上下文 → 生成（强制引用）
 
 为什么拆两个脚本（面试可展开）:
     1. 重型预处理（121 页 PDF、100+ 张图逐张调视觉模型）要 15~25 分钟，
@@ -15,7 +15,7 @@
 运行前先建索引（只需一次）:
     python build_index.py --pdf "手册.pdf" --out data
 再启动:
-    streamlit run rag_demo.py
+    streamlit run rag_assistant.py
 
 设计要点:
 - 向量库是轻量 numpy（余弦相似度），生产可换 FAISS/Chroma/Milvus；

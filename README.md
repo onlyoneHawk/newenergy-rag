@@ -40,7 +40,7 @@ flowchart LR
 
 - **慢的留在离线**：121 页图文手册、100+ 张图逐张调视觉模型，预处理要 15~25 分钟，不能塞进 Web 请求里同步跑，否则界面会卡二十多分钟。
 - **一次构建、反复问答**：索引落盘到 `data/`，之后每次启动秒开。
-- **职责单一**：`build_index.py` = 处理引擎（解析/富化/切块/向量化/入库），`rag_demo.py` = 交互壳（加载/检索/生成）。
+- **职责单一**：`build_index.py` = 处理引擎（解析/富化/切块/向量化/入库），`rag_assistant.py` = 交互壳（加载/检索/生成）。
 
 ## ✨ 功能特性
 
@@ -79,15 +79,15 @@ copy .env.example .env
 python build_index.py --pdf "C:/path/SG320HX-UCN-Ver25-202409.pdf" --out data
 
 # 4. ② 启动在线问答（读 data/，秒开）
-streamlit run rag_demo.py
+streamlit run rag_assistant.py
 ```
 
-> 索引目录默认是脚本旁的 `data/`，可用环境变量 `RAG_DATA_DIR` 覆盖（`rag_demo.py` 与 `build_index.py --out` 要指向同一个目录）。
+> 索引目录默认是脚本旁的 `data/`，可用环境变量 `RAG_DATA_DIR` 覆盖（`rag_assistant.py` 与 `build_index.py --out` 要指向同一个目录）。
 
 ## 🧪 检索质量自检（命令行，加载 data/ 索引）
 
 ```bash
-python rag_demo.py --eval
+python rag_assistant.py --eval
 ```
 
 对几个固定问题跑 top-k 检索，逐条打印相似度 + 页码/章节，供人工判读。
